@@ -1,0 +1,89 @@
+{
+  "storage": { "root": "../data" },
+  "search": {
+    "queries": [
+      "url:x.com/i/article -filter:nativeretweets min_faves:500 lang:en since:2026-11-15 -filter:replies"
+    ],
+    "mode": "latest",
+    "tool": "x_keyword_search",
+    "maxResultsPerQuery": 10
+  },
+  "topicSearch": {
+    "queryTemplate": "url:x.com/i/article {{topic}} lang:en min_faves:100",
+    "mode": "latest",
+    "tool": "x_keyword_search",
+    "maxResultsPerQuery": 10,
+    "fallbackToStep1Candidates": true
+  },
+  "grok": {
+    "binary": "grok",
+    "model": null,
+    "maxTurns": 4,
+    "timeoutMs": 120000,
+    "noMemory": true,
+    "customPromptTemplate": null
+  },
+  "llm": {
+    "baseUrlEnv": "LLM_BASE_URL",
+    "apiKeyEnv": "LLM_API_KEY",
+    "modelEnv": "LLM_MODEL",
+    "timeoutMs": 360000,
+    "maxRetries": 2,
+    "retryBaseDelayMs": 2000
+  },
+  "aa": {
+    "enabled": true,
+    "apiKeyEnv": "AA_KEY",
+    "curlBinary": "curl",
+    "endpoint": "https://artificialanalysis.ai/api/v2/language/models",
+    "freeFallbackEndpoint": "https://artificialanalysis.ai/api/v2/language/models/free",
+    "topModels": 40,
+    "timeoutMs": 30000
+  },
+  "personalAgents": {
+    "enabled": true,
+    "apiKeyEnv": "SUPA_AGENT_KEY",
+    "curlBinary": "curl",
+    "endpoint": "https://supa-agent.xyz/api/ranking?format=csv&fields=name,company,x_product,x_authors,source_code,runtime_architecture,llm_models",
+    "maxEntries": 500,
+    "timeoutMs": 30000,
+    "definition": "A personal agent is an autonomous AI system built around a persistent cloud VM, its own browser and workspace, and an agent orchestrator that coordinates models, tools, sub-agents, memory, and workflows to execute tasks independently on behalf of its user."
+  },
+  "topics": {
+    "topCount": 3,
+    "minUnusedLinks": 2,
+    "maxTokens": 16000
+  },
+  "article": {
+    "language": "en",
+    "maxItems": 10,
+    "maxTokens": 16000
+  },
+  "titleImage": {
+    "enabled": true,
+    "image": {
+      "apiStyle": "openai-images",
+      "baseUrlEnv": "IMAGE_BASE_URL",
+      "apiKeyEnv": "IMAGE_API_KEY",
+      "modelEnv": "IMAGE_MODEL",
+      "size": "1024x1024",
+      "timeoutMs": 180000,
+      "maxRetries": 2
+    },
+    "logoEndpoint": "https://supa-agent.xyz/api/ranking?fields=name,company,logo_url&format=csv",
+    "aiLogoBaseUrl": "https://ailogo.yldm.ai/png/light",
+    "apiKeyEnv": "SUPA_AGENT_KEY",
+    "curlBinary": "curl",
+    "sipsBinary": "sips",
+    "ffmpegBinary": "ffmpeg",
+    "maxLogos": 25,
+    "timeoutMs": 30000
+  },
+  "history": {
+    "pipelineId": "xcliserp"
+  },
+  "logging": {
+    "saveRawPayloads": false,
+    "saveLlmTranscripts": false
+  }
+}

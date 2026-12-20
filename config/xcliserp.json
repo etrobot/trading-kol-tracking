@@ -1,0 +1,32 @@
+{
+  "storage": { "root": "../data" },
+  "search": {
+    "queries": [
+      "url:x.com/i/article -filter:nativeretweets min_faves:500 lang:en since:2026-11-15 -filter:replies"
+    ],
+    "mode": "latest",
+    "tool": "x_keyword_search",
+    "maxResultsPerQuery": 10,
+    "excludeSeenPosts": false
+  },
+  "grok": {
+    "binary": "grok",
+    "model": null,
+    "maxTurns": 4,
+    "timeoutMs": 120000,
+    "noMemory": true,
+    "customPromptTemplate": null
+  },
+  "read": {
+    "endpointMode": "status",
+    "providers": ["fxtwitter", "vxtwitter", "oembed", "jina"],
+    "timeoutMs": 15000,
+    "maxRetries": 2,
+    "retryBaseDelayMs": 1000,
+    "concurrency": 4,
+    "failOnAllFailed": true
+  },
+  "logging": {
+    "saveRawPayloads": false
+  }
+}

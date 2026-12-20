@@ -1,0 +1,62 @@
+{
+  "storage": { "root": "../data" },
+  "reference": {
+    "file": "../docs/xtrader.md"
+  },
+  "search": {
+    "queries": [
+      "\"trade bot\" min_faves:50 -filter:nativeretweets -filter:replies"
+    ],
+    "mode": "latest",
+    "tool": "x_keyword_search",
+    "maxResultsPerQuery": 15,
+    "minLikes": 50
+  },
+  "grok": {
+    "binary": "grok",
+    "model": null,
+    "maxTurns": 4,
+    "timeoutMs": 120000,
+    "noMemory": true,
+    "customPromptTemplate": null
+  },
+  "read": {
+    "enabled": true,
+    "endpointMode": "thread",
+    "providers": ["fxtwitter", "vxtwitter", "oembed", "jina"],
+    "timeoutMs": 15000,
+    "maxRetries": 2,
+    "retryBaseDelayMs": 1000,
+    "fallbackToGrokSummary": true
+  },
+  "llm": {
+    "baseUrlEnv": "LLM_BASE_URL",
+    "apiKeyEnv": "LLM_API_KEY",
+    "modelEnv": "LLM_MODEL",
+    "timeoutMs": 360000,
+    "maxRetries": 2,
+    "retryBaseDelayMs": 2000
+  },
+  "analysis": {
+    "maxTokens": 8000
+  },
+  "article": {
+    "language": "zh",
+    "minChars": 1200,
+    "maxChars": 12000,
+    "maxTokens": 16000
+  },
+  "flowchart": {
+    "renderPng": true,
+    "sipsBinary": "sips",
+    "timeoutMs": 30000,
+    "theme": "mission-control"
+  },
+  "history": {
+    "pipelineId": "xtrader"
+  },
+  "logging": {
+    "saveRawPayloads": false,
+    "saveLlmTranscripts": false
+  }
+}

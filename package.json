@@ -1,0 +1,37 @@
+{
+  "name": "pipeline-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "timeout 300 tsx --test tests/*.test.ts",
+    "test:browser": "XBLOG_BROWSER_SMOKE=1 timeout 300 tsx --test tests/browser-smoke.test.ts",
+    "xblog": "tsx --env-file=.env src/cli.ts run xblog --config config/xblog.json",
+    "xblog:login": "tsx src/cli.ts login xblog --config config/xblog.json",
+    "xcliserp": "tsx src/cli.ts run xcliserp --config config/xcliserp.json",
+    "xcliserp:runs": "tsx src/cli.ts runs xcliserp --config config/xcliserp.json",
+    "xhotposts": "tsx --env-file=.env src/cli.ts run xhotposts --config config/xhotposts.json",
+    "xhotposts:runs": "tsx src/cli.ts runs xhotposts --config config/xhotposts.json",
+    "xtrader": "tsx --env-file=.env src/cli.ts run xtrader --config config/xtrader.json",
+    "xtrader:runs": "tsx src/cli.ts runs xtrader --config config/xtrader.json",
+    "runs": "tsx src/cli.ts runs xblog",
+    "setup:geckodriver": "tsx scripts/setup-geckodriver.ts",
+    "image:split": "tsx scripts/split-square-image.ts",
+    "title-image": "tsx --env-file=.env scripts/make-title-image.ts"
+  },
+  "dependencies": {
+    "webdriverio": "^10.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "geckodriver": "^8.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
+}

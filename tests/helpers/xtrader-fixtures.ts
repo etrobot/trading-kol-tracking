@@ -1,0 +1,71 @@
+import type { FlowchartSpec } from '../../src/module/xtrader/flowchart.js';
+
+export const SAMPLE_FLOWCHART_SPEC: FlowchartSpec = {
+  title: 'AI投研指挥舱：6智能体量化流水线',
+  subtitle: '从数据清洗到红队验尸，最终交易扳机始终由人类CIO扣动',
+  badge: 'CIO COMMAND COCKPIT',
+  telemetry: [
+    { label: '节省工时', value: '2周 → 2小时', tone: 'cyan' },
+    { label: '红队拦截率', value: '95% 过拟合', tone: 'rose' },
+    { label: '合规边界', value: '100% 人类扳机', tone: 'emerald' },
+  ],
+  nodes: [
+    {
+      id: 'data_hygiene',
+      title: '数据卫生与PIT对齐',
+      subtitle: 'MCP连接器 · As-Of时间戳清洗',
+      module: 'MODULE 01',
+      category: 'ingest',
+      metric: '修复42处缺失',
+    },
+    {
+      id: 'intel_mining',
+      title: '多源情报挖掘军团',
+      subtitle: '公告/财报/链上异动结构化提炼',
+      module: 'MODULE 02',
+      category: 'intel',
+      metric: '24h 实时监测',
+    },
+    {
+      id: 'hypothesis_factory',
+      title: '假设工厂与初筛',
+      subtitle: 'VectorBT 向量化批量证伪',
+      module: 'MODULE 03',
+      category: 'hypothesis',
+      metric: '百组假设/小时',
+    },
+    {
+      id: 'event_replay',
+      title: '高精度事件驱动回放',
+      subtitle: 'NautilusTrader 滑点与手续费仿真',
+      module: 'REPLAY LAB',
+      category: 'backtest',
+      metric: '逐笔撮合校验',
+    },
+    {
+      id: 'redteam_autopsy',
+      title: '红队验尸官酷刑门',
+      subtitle: '未来函数 / 幸存者偏差 / 蒙特卡洛洗牌',
+      module: 'MODULE 04',
+      category: 'redteam',
+      metric: '枪毙95%伪高夏普',
+    },
+    {
+      id: 'human_cio_gate',
+      title: '人类CIO审核与扳机',
+      subtitle: '审阅偏离度诊断书 · 手动决定是否下单',
+      module: 'CIO GATE',
+      category: 'human',
+      metric: '人类主权红线',
+    },
+  ],
+  edges: [
+    { from: 'data_hygiene', to: 'intel_mining', label: '洁净PIT数据', style: 'normal' },
+    { from: 'intel_mining', to: 'hypothesis_factory', label: '结构化信号', style: 'normal' },
+    { from: 'hypothesis_factory', to: 'event_replay', label: '初筛候选', style: 'normal' },
+    { from: 'event_replay', to: 'redteam_autopsy', label: '高精度回测', style: 'normal' },
+    { from: 'redteam_autopsy', to: 'hypothesis_factory', label: '过拟合/未来函数 → 打回重做', style: 'reject' },
+    { from: 'redteam_autopsy', to: 'human_cio_gate', label: '通过四道红队验证', style: 'gate' },
+  ],
+  complianceFooter: 'AI 仅负责数据清洗、假设验证与红队审计，最终交易扳机永远由人类亲自扣动',
+};
